@@ -818,7 +818,7 @@ th { background: #f8f9fa; font-size: 14px; }
 /* Единица измерения в колонке количества */
 .cell-qty { white-space: nowrap; text-align: center; }
 .cell-qty input[type=number] {
-  width: 56px;
+  width: 98px;
   max-width: calc(100% - 18px);
   display: inline-block;
   margin-bottom: 0;
