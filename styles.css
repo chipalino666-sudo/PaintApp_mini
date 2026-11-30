@@ -393,7 +393,7 @@ th { background: #f8f9fa; font-size: 14px; }
 
 #print-area th:nth-child(1) { width: 90px; }
 #print-area th:nth-child(2) { width: auto; }
-#print-area th:nth-child(3) { width: 70px; }
+#print-area th:nth-child(3) { width: 118px; }
 #print-area th:nth-child(4) { width: 40px; }
 
 .print-layout { display: block; }
@@ -798,7 +798,7 @@ th { background: #f8f9fa; font-size: 14px; }
 
   #print-area th:nth-child(1) { width: 65px; }
   #print-area th:nth-child(2) { width: auto; }
-  #print-area th:nth-child(3) { width: 46px; text-align: center; }
+  #print-area th:nth-child(3) { width: 100px; text-align: center; white-space: nowrap; }
 
   input[type=number] {
     border: none;
@@ -819,7 +819,7 @@ th { background: #f8f9fa; font-size: 14px; }
 .cell-qty { white-space: nowrap; text-align: center; }
 .cell-qty input[type=number] {
   width: 56px;
-  max-width: calc(100% - 20px);
+  max-width: calc(100% - 18px);
   display: inline-block;
   margin-bottom: 0;
   padding: 6px 4px;
@@ -927,3 +927,20 @@ th { background: #f8f9fa; font-size: 14px; }
 
 .norm-btn:hover { color: #2563eb; }
 .norm-btn.active { color: #2563eb; }
+
+/* ---------- Числа количества не обрезаются ------------------------------- */
+
+@media print {
+  #print-area th:nth-child(3),
+  #print-area td:nth-child(3) {
+    width: 100px;
+    white-space: nowrap;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  #print-area td:nth-child(3) input {
+    width: 100% !important;
+    font-size: 10px;
+  }
+}
